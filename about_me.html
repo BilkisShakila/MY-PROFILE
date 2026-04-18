@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Bilkis Aqilatusshakila</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f8fa;
+            color: #1a2a3f;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        .navbar {
+            background: rgba(26, 42, 63, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4ade80;
+            text-decoration: none;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #9bb7d4;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #4ade80;
+            color: #1a2a3f;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a2a3f;
+            margin-bottom: 8px;
+        }
+
+        .page-title span {
+            color: #4ade80;
+        }
+
+        .page-subtitle {
+            color: #5a6e7c;
+            font-size: 1rem;
+        }
+
+        /* About Wrapper */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Sidebar */
+        .about-sidebar {
+            background: #1a2a3f;
+            padding: 40px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        /* Profile Avatar dengan FOTO */
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(74, 222, 128, 0.4);
+            box-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+            background: linear-gradient(135deg, #2d5a35, #1a3d1e);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-sidebar h2 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .profile-title {
+            color: #9bb7d4;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .profile-contact {
+            text-align: left;
+            margin-top: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+
+        .contact-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Konten Kanan */
+        .about-content {
+            padding: 32px;
+        }
+
+        .info-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a2a3f;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4ade80;
+            display: inline-block;
+        }
+
+        .info-table {
+            width: 100%;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-table td {
+            padding: 12px 8px;
+        }
+
+        .info-table .label {
+            width: 35%;
+            font-weight: 600;
+            color: #5a6e7c;
+        }
+
+        .info-table .value {
+            color: #1a2a3f;
+        }
+
+        .badge {
+            background: rgba(74, 222, 128, 0.15);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #22c55e;
+        }
+
+        .about-text {
+            color: #5a6e7c;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #1a2a3f;
+            color: #9bb7d4;
+            font-size: 0.8rem;
+            margin-top: 40px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .about-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-sidebar {
+                padding: 30px 20px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Bilkis ✦</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about_me.html" class="active">About Me</a>
+                <a href="form.html">Form</a>
+                <a href="hobi.html">Hobi</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">About <span>Me</span></h1>
+            <p class="page-subtitle">Informasi lengkap tentang data diri, pendidikan, dan profil saya</p>
+        </div>
+
+        <div class="about-wrapper">
+            <!-- Sidebar kiri dengan FOTO -->
+            <div class="about-sidebar">
+                <div class="profile-avatar">
+                    <img src="sindoro.jpeg" >
+                </div>
+                <h2>Bilkis Aqilatusshakila</h2>
+                <p class="profile-title">Mahasiswi Teknologi Informasi</p>
+                <div class="profile-contact">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>bilkisshakila@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>(+62) 812 3456 7890</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Yogyakarta, Indonesia</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🎂</span>
+                        <span>21 februari 2005</span>
+                    </div>
+                </div>
+            </div>
+              
+            <!-- Konten kanan -->
+            <div class="about-content">
+                <div class="info-section">
+                    <h3 class="section-title">Informasi Pribadi</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">Nama Lengkap</td>
+                            <td class="value">Bilkis Aqilatusshakila</td>
+                        </tr>
+                        <tr>
+                            <td class="label">NIM</td>
+                            <td class="value"><span class="badge">20240140235</span></td>
+                        </tr>
+                        <tr>
+                            <td class="label">Tempat, Tanggal Lahir</td>
+                            <td class="value">Yogyakarta, 21 februari 2005</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Jenis Kelamin</td>
+                            <td class="value">Perempuan</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Agama</td>
+                            <td class="value">Islam</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Kewarganegaraan</td>
+                            <td class="value">Indonesia</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title">Pendidikan</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">2024 - Sekarang</td>
+                            <td class="value">S1 Teknologi Informasi - Universitas Muhammadiyah Yogyakarta</td>
+                        </tr>
+                        <tr>
+                            <td class="label">2021 - 2024</td>
+                            <td class="value">Boarding School Jawa Timur, Indonesia</td>
+                        </tr>
+                        <tr>
+                            <td class="label">2018 - 2021</td>
+                            <td class="value">SMP Negeri 2 Kebumen</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title">Career Goal</h3>
+                    <p class="about-text">
+                        Saya bercita-cita menjadi seorang <strong>Full-Stack Developer</strong> yang kreatif dan mampu 
+                        menggabungkan teknologi modern dengan estetika visual yang memukau. Saya ingin menciptakan 
+                        aplikasi dan website yang tidak hanya fungsional tetapi juga memberikan pengalaman pengguna 
+                        yang luar biasa. selain itu saya juga mempunya hobby travelling dan menjelajahi tempat-tempat baru seperti gunung dan alam
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Bilkis Aqilatusshakila · Teknologi Informasi UMY</p>
+    </footer>
+</body>
+</html>
